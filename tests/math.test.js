@@ -1,4 +1,4 @@
-const { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign } = require('../src/math.js');
+const { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign, square } = require('../src/math.js');
 
 let passed = 0;
 let failed = 0;
@@ -139,6 +139,20 @@ assertEqual(sign(-3.14), -1, 'sign(-3.14) should be -1');
 assertEqual(Number.isNaN(sign(NaN)), true, 'sign(NaN) should be NaN');
 assertThrows(() => sign('5'), 'sign(string) should throw');
 assertThrows(() => sign(undefined), 'sign(undefined) should throw');
+
+// square tests
+assertEqual(square(5), 25, 'square(5) should be 25');
+assertEqual(square(-5), 25, 'square(-5) should be 25');
+assertEqual(square(0), 0, 'square(0) should be 0');
+assertEqual(square(-0), 0, 'square(-0) should be 0');
+assertEqual(square(1.5), 2.25, 'square(1.5) should be 2.25');
+assertEqual(square(-0.5), 0.25, 'square(-0.5) should be 0.25');
+assertThrows(() => square(NaN), 'square(NaN) should throw');
+assertThrows(() => square(Infinity), 'square(Infinity) should throw');
+assertThrows(() => square(-Infinity), 'square(-Infinity) should throw');
+assertThrows(() => square('5'), 'square(string) should throw');
+assertThrows(() => square(null), 'square(null) should throw');
+assertThrows(() => square(undefined), 'square(undefined) should throw');
 
 // The summary and the exit code stay at the very end of this file on purpose:
 // every assertion above has to run and be counted before the run is finalized.
