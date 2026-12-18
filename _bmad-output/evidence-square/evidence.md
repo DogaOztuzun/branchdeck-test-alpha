@@ -1,5 +1,9 @@
 # Evidence — issue #71 `square(number)`
 
+- **Plan:** `_bmad-output/plans/plan-square.md` (owner-approved before implementation)
+- **Issue:** https://github.com/DogaOztuzun/branchdeck-test-alpha/issues/71
+- **Pull request:** https://github.com/DogaOztuzun/branchdeck-test-alpha/pull/72
+
 ## Change
 
 - `src/math.js`: added `square(value)` — validates that the input is a finite number (throws
