@@ -308,4 +308,16 @@ function sign(value) {
   return -1;
 }
 
-module.exports = { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign };
+function square(value) {
+  if (typeof value !== 'number') {
+    throw new Error('Parameter must be a number');
+  }
+
+  if (!Number.isFinite(value)) {
+    throw new Error('Parameter must be a finite number');
+  }
+
+  return value * value;
+}
+
+module.exports = { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign, square };
