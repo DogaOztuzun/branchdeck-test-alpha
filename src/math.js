@@ -309,3 +309,17 @@ function sign(value) {
 }
 
 module.exports = { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign };
+
+function cube(value) {
+  if (typeof value !== 'number') {
+    throw new Error('Parameter must be a number');
+  }
+
+  if (Number.isNaN(value)) {
+    return NaN;
+  }
+
+  return value * value * value;
+}
+
+module.exports = { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign, cube };

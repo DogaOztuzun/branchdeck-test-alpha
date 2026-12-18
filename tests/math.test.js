@@ -1,4 +1,4 @@
-const { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign } = require('../src/math.js');
+const { subtract, divide, multiply, power, absoluteValue, max, min, abs, clamp, median, round, floor, ceil, sign, cube } = require('../src/math.js');
 
 let passed = 0;
 let failed = 0;
@@ -21,6 +21,23 @@ function assertThrows(fn, message) {
     console.log(`FAIL: ${message} (expected throw, but did not)`);
   } catch (e) {
     passed++;
+  }
+}
+
+function assertThrowsError(fn, expectedMessage, message) {
+  try {
+    fn();
+    failed++;
+    console.log(`FAIL: ${message} (expected throw, but did not)`);
+  } catch (e) {
+    if (!(e instanceof Error) || e.message !== expectedMessage) {
+      failed++;
+      console.log(`FAIL: ${message}`);
+      console.log(`  Expected error message: ${expectedMessage}`);
+      console.log(`  Actual: ${e && e.message ? e.message : e}`);
+    } else {
+      passed++;
+    }
   }
 }
 
@@ -139,6 +156,14 @@ assertEqual(sign(-3.14), -1, 'sign(-3.14) should be -1');
 assertEqual(Number.isNaN(sign(NaN)), true, 'sign(NaN) should be NaN');
 assertThrows(() => sign('5'), 'sign(string) should throw');
 assertThrows(() => sign(undefined), 'sign(undefined) should throw');
+
+// cube tests
+assertEqual(cube(2), 8, 'cube(2) should be 8');
+assertEqual(cube(-3), -27, 'cube(-3) should be -27');
+assertEqual(cube(0), 0, 'cube(0) should be 0');
+assertEqual(Number.isNaN(cube(NaN)), true, 'cube(NaN) should be NaN');
+assertThrowsError(() => cube('2'), 'Parameter must be a number', 'cube(string) should throw');
+assertThrowsError(() => cube(undefined), 'Parameter must be a number', 'cube(undefined) should throw');
 
 // The summary and the exit code stay at the very end of this file on purpose:
 // every assertion above has to run and be counted before the run is finalized.
